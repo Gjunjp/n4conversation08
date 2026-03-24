@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第八課：旅行與飯店住宿 (N4~N3 進階) - 日語會話</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        /* 1. THE SETUP & PRESENTATION MODE */
+        * { box-sizing: border-box; }
+        
+        body {
+            background-color: #333; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; 
+        }
+
+        .presentation-container {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .slide-container {
+            display: flex; 
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none; 
+            background-color: #ffffff;
+            align-items: center;
+            box-sizing: border-box;
+            flex-direction: column;
+            font-family: "Zen Kaku Gothic New", sans-serif;
+            gap: 25px; 
+            height: 100%;
+            justify-content: center;
+            padding: 30px 40px; 
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+
+        .slide-container.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        .slide-container > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- 控制按鈕樣式 --- */
+        .controls {
+            position: absolute;
+            bottom: 30px; 
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            z-index: 10000; 
+            background-color: rgba(0, 80, 136, 0.9);
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .controls button {
+            background-color: #11caa0;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: "Zen Kaku Gothic New", sans-serif;
+            font-weight: 700;
+            transition: background-color 0.2s;
+        }
+
+        .controls button:hover {
+            background-color: #0eab86;
+        }
+
+        .controls button:disabled {
+            background-color: #64748b;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .slide-counter {
+            color: #fff;
+            font-family: "Zen Kaku Gothic New", sans-serif;
+            font-size: 18px;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* --- 排版樣式 --- */
+        .main-content { display: grid; gap: 16px; place-content: center; width: 100%; }
+
+        /* RUBI 標音樣式優化：確保在正上方且無括號 */
+        ruby { 
+            ruby-align: center; 
+            ruby-position: over; 
+        }
+        rt { 
+            font-size: 0.55em; 
+            color: inherit; 
+            opacity: 0.95; 
+            font-weight: 500; 
+            line-height: 1;
+        }
+
+        .answer-text {
+            color: #e63946; font-weight: 700; background-color: #fff0f0;
+            padding: 0 10px; border-radius: 4px; border-bottom: 2px solid #e63946;
+        }
+        
+        .answer-badge {
+            background-color: #e63946; color: #ffffff; font-size: 20px;
+            padding: 4px 12px; border-radius: 20px; vertical-align: middle;
+            margin-left: 15px; font-weight: 700; display: inline-block;
+        }
+
+        .slide-container h1, .slide-container h2, .slide-container h3, .slide-title { font-weight: 700; margin: 0; color: #005088; }
+        .slide-container h1 { font-size: 56px; line-height: 1.2; letter-spacing: 2px; text-align: center; }
+        .slide-container h2.slide-title {
+            font-size: 42px; line-height: 1.2; letter-spacing: 1px;
+            margin-bottom: 15px; width: 100%; text-align: left;
+            border-bottom: 2px solid #11caa0; padding-bottom: 10px;
+        }
+        .slide-container h3 { font-size: 28px; margin-bottom: 10px; }
+        .slide-container p, .slide-container li, .slide-container .subtitle {
+            font-size: 20px; line-height: 1.8; color: #334155; margin-top: 5px; margin-bottom: 5px;
+        }
+        .slide-container .subtitle { font-size: 24px; font-weight: 400; margin-top: 15px; text-align: center; }
+        .cn-translation { color: #64748b !important; font-size: 16px !important; margin-top: 0px !important; margin-bottom: 5px !important; }
+
+        .content-area { align-items: center; display: flex; flex-direction: column; flex-grow: 1; justify-content: center; width: 100%; }
+
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%; align-items: center; }
+        .two-column ul { list-style: none; margin: 0; padding-left: 0; }
+        .two-column li { margin-bottom: 10px; position: relative; padding-left: 30px; }
+        .two-column li i { position: absolute; left: 0; top: 5px; color: #11caa0; }
+
+        .image-wrapper { border-radius: 12px; height: 320px; overflow: hidden; width: 100%; border: 2px solid #005088; display:flex; align-items:center; justify-content:center; background-color:#f0f4f8; }
+        .image-wrapper svg { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* 單字頁面專屬排版 */
+        .vocab-layout { grid-template-columns: 1.6fr 1fr; gap: 40px; }
+        .vocab-layout .image-wrapper { height: 280px; max-width: 380px; margin: 0 auto; }
+        .vocab-list li { font-size: 30px !important; margin-bottom: 25px !important; padding-left: 50px !important; line-height: 1.5; }
+        .vocab-list i { font-size: 32px !important; top: 6px !important; }
+        .vocab-example { font-size: 24px !important; line-height: 1.6 !important; }
+
+        .tiled-content { align-items: stretch; display: flex; gap: 20px; width: 100%; justify-content: center; }
+        .tile {
+            align-items: center; background-color: #005088; border-radius: 12px; display: flex;
+            flex-direction: column; flex: 1; padding: 20px 15px; text-align: center; border: 2px solid #11caa0;
+        }
+        .tile .icon { color: #11caa0; font-size: 40px; margin-bottom: 10px; }
+        .tile p, .tile h3 { color: #f3f0df; }
+        .tile .cn-translation { color: #cbd5e1 !important; }
+
+        .two-column.tiled > div { background-color: #f0f4f8; border-radius: 12px; border: 2px solid #005088; padding: 25px; }
+        .two-column.tiled h3 { color: #005088; border-bottom: 2px solid #11caa0; padding-bottom: 10px; margin-top: 0; }
+
+        .rounded-image-layout .image-wrapper { border-radius: 50%; flex-shrink: 0; height: 280px; width: 280px; max-width: 280px; margin: 0 auto; border: 4px solid #11caa0; background-color:#f0f4f8; overflow:hidden;}
+
+        .highlight-numbers-layout > div:first-child { flex: 0 0 40%; text-align: center; }
+        .highlight-numbers-layout .number { color: #11caa0; font-size: 80px; font-weight: 700; line-height: 1.2; }
+        .highlight-numbers-layout .number-label { font-size: 26px; font-weight: 700; color: #005088; margin-top: 10px; }
+
+        .slide-container.bleed-image-layout { align-items: start; display: grid; gap: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+        .slide-container.bleed-image-layout > .content-container { padding: 40px 0 40px 40px; display: flex; flex-direction: column; justify-content: center; height: 100%; }
+        .slide-container.bleed-image-layout > .image-container { height: 100%; overflow: hidden; width: 100%; background-color:#f0f4f8; display:flex;}
+        .slide-container.bleed-image-layout svg.bleed-image-side { border-radius: 0; display: block; height: 720px; width: 100%; object-fit: cover;}
+
+        .bullet-list { max-width: 900px; width: 100%; }
+        .bullet-list ul { list-style: none; margin: 0; padding: 0; }
+        .bullet-list li { gap: 15px; margin-bottom: 15px; padding-left: 50px; position: relative; }
+        .bullet-list i { color: #11caa0; font-size: 24px; left: 0; margin-top: 5px; position: absolute; text-align: center; top: 0; }
+
+        .qa-layout { margin: 0 auto; text-align: center; width: 100%; align-self: center; }
+        .qa-layout h2 { font-size: 60px; margin-bottom: 10px; color: #11caa0; }
+        .qa-layout p { font-size: 24px; }
+        .qa-layout .contact-info { color: #005088; font-size: 22px; margin-top: 25px; padding: 15px; border-top: 2px dashed #11caa0; }
+
+        .section-title-layout { align-items: center; display: flex; flex-direction: column; height: 100%; justify-content: center; text-align: center; width: 100%; }
+        .section-title-layout h2 { font-size: 50px; margin-bottom: 15px; color: #11caa0; }
+        .section-title-layout hr { background-color: #005088; border: none; height: 5px; margin: 20px auto; width: 150px; }
+
+        .dialog-line { margin-bottom: 15px; line-height: 1.8; } 
+        .dialog-speaker { font-weight: 700; color: #11caa0; }
+        .highlight-text { color: #11caa0; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+
+    <!-- Slide 1: Title_Slide -->
+    <div class="slide-container active" id="slide1">
+        <div class="content-area title-layout">
+            <h1 style="color: #11caa0;">N4~N3 <ruby>実<rt>じつ</rt></ruby><ruby>践<rt>せん</rt></ruby><ruby>日<rt>に</rt></ruby><ruby>本<rt>ほん</rt></ruby><ruby>語<rt>ご</rt></ruby></h1>
+            <hr style="background-color: #005088; border: none; height: 3px; margin: 20px auto; width: 200px;">
+            <h1><ruby>第<rt>だい</rt></ruby>8<ruby>課<rt>か</rt></ruby>：<ruby>旅行<rt>りょこう</rt></ruby>とホテル<ruby>宿泊<rt>しゅくはく</rt></ruby></h1>
+            <p class="subtitle cn-translation">( 第八課：旅行與飯店住宿・進階篇 )</p>
+            <div style="margin-top: 20px; text-align: left; background: #f0f4f8; padding: 15px 30px; border-radius: 12px; border-left: 5px solid #11caa0;">
+                <p style="margin: 0; font-weight: 700; color:#11caa0;">[ ターゲット / 學習目標 ]</p>
+                <ol style="margin-top: 5px; margin-bottom: 0; font-size: 20px;">
+                    <li>指示やアドバイスを求める <span class="cn-translation">(向飯店人員徵求指示與建議)</span></li>
+                    <li>ホテルの規則や決まりを理解する <span class="cn-translation">(聽懂飯店的各項規定與安排)</span></li>
+                    <li>N3レベルの宿泊語彙 <span class="cn-translation">(掌握更進階的飯店實用語彙)</span></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Warm-up -->
+    <div class="slide-container" id="slide2">
+        <h2 class="slide-title">ウォームアップ <span class="cn-translation">(暖身互動)</span></h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <h3><ruby>質問<rt>しつもん</rt></ruby>：</h3>
+                    <p>ホテルに<ruby>泊<rt>と</rt></ruby>まる<ruby>時<rt>とき</rt></ruby>、<br>スタッフにどんなお<ruby>願<rt>ねが</rt></ruby>いをすることが<ruby>多<rt>おお</rt></ruby>いですか？</p>
+                    <p class="cn-translation">(在飯店住宿時，通常會向工作人員提出什麼請求呢？)</p>
+                    
+                    <h3 style="margin-top: 20px; color:#11caa0;">フリー・トーク：</h3>
+                    <p style="font-weight: 700;"><i class="fa-regular fa-comments"></i> 自由に答えてみましょう！</p>
+                    <p class="cn-translation">(寄放行李？叫計程車？借轉接頭？還是多要一條毛巾？)</p>
+                </div>
+                <div>
+                    <!-- SVG 插圖：帶著行李準備住宿的人 -->
+                    <div class="image-wrapper">
+                        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background elements -->
+                            <rect x="200" y="200" width="300" height="350" fill="#f8fafc" stroke="#cbd5e1" stroke-width="8" rx="10"/>
+                            <rect x="250" y="250" width="80" height="80" fill="#60a5fa" opacity="0.5"/>
+                            <rect x="370" y="250" width="80" height="80" fill="#60a5fa" opacity="0.5"/>
+                            <rect x="280" y="400" width="140" height="150" fill="#94a3b8"/>
+                            <!-- Person -->
+                            <circle cx="550" cy="300" r="50" fill="#fde047"/>
+                            <path d="M 500 550 L 500 400 Q 550 380 600 400 L 600 550" fill="#1e293b"/>
+                            <!-- Suitcase -->
+                            <rect x="420" y="420" width="80" height="110" rx="10" fill="#ef4444" stroke="#1e293b" stroke-width="4"/>
+                            <line x1="440" y1="440" x2="480" y2="440" stroke="#1e293b" stroke-width="4"/>
+                            <line x1="440" y1="460" x2="480" y2="460" stroke="#1e293b" stroke-width="4"/>
+                            <line x1="440" y1="480" x2="480" y2="480" stroke="#1e293b" stroke-width="4"/>
+                            <path d="M 440 420 L 440 380 L 480 380 L 480 420" fill="none" stroke="#1e293b" stroke-width="6"/>
+                            <circle cx="435" cy="540" r="10" fill="#334155"/>
+                            <circle cx="485" cy="540" r="10" fill="#334155"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Vocab 1 -->
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title"><ruby>単語<rt>たんご</rt></ruby> 1：ホテルと手続（てつづ）き <span class="cn-translation">(飯店與手續)</span></h2>
+        <div class="content-area">
+            <div class="two-column vocab-layout">
+                <div>
+                    <ul class="bullet-list vocab-list">
+                        <li><i class="fa-solid fa-bell-concierge"></i> <strong>フロント</strong> <span class="cn-translation">櫃台</span></li>
+                        <li><i class="fa-solid fa-file-signature"></i> <strong><ruby>手続<rt>てつづ</rt></ruby>きを済（す）ませる</strong> <span class="cn-translation">辦妥手續</span></li>
+                        <li><i class="fa-solid fa-gem"></i> <strong><ruby>貴重品<rt>きちょうひん</rt></ruby></strong> <span class="cn-translation">貴重物品</span></li>
+                        <li><i class="fa-solid fa-door-open"></i> <strong><ruby>空室<rt>くうしつ</rt></ruby> / <ruby>満室<rt>まんしつ</rt></ruby></strong> <span class="cn-translation">空房 / 客滿</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <!-- 單字配圖：飯店櫃檯 -->
+                    <div class="image-wrapper">
+                        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background / Wall -->
+                            <rect x="0" y="0" width="800" height="400" fill="#f0f4f8"/>
+                            <!-- Clock on wall -->
+                            <circle cx="400" cy="150" r="40" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+                            <line x1="400" y1="150" x2="400" y2="125" stroke="#1e293b" stroke-width="4"/>
+                            <line x1="400" y1="150" x2="420" y2="150" stroke="#1e293b" stroke-width="4"/>
+                            <!-- Clerk -->
+                            <circle cx="400" cy="280" r="45" fill="#fcd34d"/>
+                            <path d="M 340 400 Q 400 330 460 400" fill="#1e293b"/>
+                            <!-- Desk -->
+                            <rect x="150" y="400" width="500" height="200" fill="#cbd5e1" stroke="#334155" stroke-width="8"/>
+                            <rect x="130" y="400" width="540" height="20" fill="#005088"/>
+                            <!-- Service Bell -->
+                            <path d="M 250 400 Q 280 360 310 400" fill="#fde047" stroke="#334155" stroke-width="4"/>
+                            <circle cx="280" cy="355" r="5" fill="#334155"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div style="background-color: #005088; padding: 15px 30px; border-radius: 12px; width: 100%; margin-top: 10px;">
+                <h3 style="color: #11caa0; margin-bottom: 5px; font-size: 26px;"><ruby>例文<rt>れいぶん</rt></ruby> (例句)</h3>
+                <p class="vocab-example" style="color: #f3f0df; margin-bottom: 0;"><strong>フロント</strong>で<strong><ruby>貴重品<rt>きちょうひん</rt></ruby></strong>を<ruby>預<rt>あず</rt></ruby>けます。</p>
+                <p class="cn-translation" style="color: #cbd5e1 !important; margin-bottom: 0; font-size: 18px !important;">(在櫃檯寄放貴重物品。)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Vocab 1 Practice (QUESTION) -->
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title"><ruby>練習<rt>れんしゅう</rt></ruby>しましょう！ <span class="cn-translation">(來練習吧！)</span></h2>
+        <div class="content-area">
+            <h3 style="text-align: center; margin-bottom: 20px;">正しい単語を入れましょう！<br><span class="cn-translation" style="font-size: 18px;">(請填入正確的單字並唸出來)</span></h3>
+            <div style="background-color: #f0f4f8; padding: 30px 40px; border-radius: 12px; margin-bottom: 20px; border: 2px dashed #005088;">
+                <h2 style="color: #005088; text-align: center; margin: 0; line-height: 1.6;">
+                    申し訳ありません、<br>
+                    本日は ＿＿＿＿＿ となっております。
+                </h2>
+                <p class="cn-translation" style="text-align:center; margin-top:15px; font-size: 20px !important;">(非常抱歉，本日已經客滿了。)</p>
+            </div>
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-door-open"></i></div>
+                    <h3><ruby>空室<rt>くうしつ</rt></ruby></h3>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-gem"></i></div>
+                    <h3><ruby>貴重品<rt>きちょうひん</rt></ruby></h3>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-bed"></i></div>
+                    <h3><ruby>満室<rt>まんしつ</rt></ruby></h3>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-bell-concierge"></i></div>
+                    <h3>フロント</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Vocab 1 Practice (ANSWER) -->
+    <div class="slide-container" id="slide4-ans">
+        <h2 class="slide-title"><ruby>練習<rt>れんしゅう</rt></ruby>しましょう！ <span class="answer-badge">解答例</span></h2>
+        <div class="content-area">
+            <h3 style="text-align: center; margin-bottom: 20px;">正しい単語を入れましょう！<br><span class="cn-translation" style="font-size: 18px;">(請填入正確的單字並唸出來)</span></h3>
+            <div style="background-color: #fff0f0; padding: 30px 40px; border-radius: 12px; margin-bottom: 20px; border: 2px dashed #e63946;">
+                <h2 style="color: #005088; text-align: center; margin: 0; line-height: 1.6;">
+                    申し訳ありません、<br>
+                    本日は <span class="answer-text"><ruby>満室<rt>まんしつ</rt></ruby></span> となっております。
+                </h2>
+                <p class="cn-translation" style="text-align:center; margin-top:15px; font-size: 20px !important;">(非常抱歉，本日已經客滿了。)</p>
+            </div>
+            <div class="tiled-content">
+                <div class="tile" style="opacity: 0.5;">
+                    <div class="icon"><i class="fa-solid fa-door-open"></i></div>
+                    <h3><ruby>空室<rt>くうしつ</rt></ruby></h3>
+                </div>
+                <div class="tile" style="opacity: 0.5;">
+                    <div class="icon"><i class="fa-solid fa-gem"></i></div>
+                    <h3><ruby>貴重品<rt>きちょうひん</rt></ruby></h3>
+                </div>
+                <div class="tile" style="border-color: #e63946; border-width: 4px; opacity: 1;">
+                    <div class="icon" style="color:#e63946;"><i class="fa-solid fa-bed"></i></div>
+                    <h3><ruby>満室<rt>まんしつ</rt></ruby></h3>
+                </div>
+                <div class="tile" style="opacity: 0.5;">
+                    <div class="icon"><i class="fa-solid fa-bell-concierge"></i></div>
+                    <h3>フロント</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Vocab 2 -->
+    <div class="slide-container" id="slide5">
+        <h2 class="slide-title"><ruby>単語<rt>たんご</rt></ruby> 2：<ruby>部屋<rt>へや</rt></ruby>と設備（せつび） <span class="cn-translation">(房間與設備)</span></h2>
+        <div class="content-area">
+            <div class="two-column vocab-layout">
+                <div>
+                    <ul class="bullet-list vocab-list">
+                        <li><i class="fa-solid fa-ban-smoking"></i> <strong><ruby>禁煙<rt>きんえん</rt></ruby>ルーム</strong> <span class="cn-translation">禁菸房</span></li>
+                        <li><i class="fa-solid fa-hot-tub-person"></i> <strong><ruby>大浴場<rt>だいよくじょう</rt></ruby></strong> <span class="cn-translation">大浴場</span></li>
+                        <li><i class="fa-solid fa-pump-soap"></i> <strong>アメニティ</strong> <span class="cn-translation">備品(洗沐用品等)</span></li>
+                        <li><i class="fa-solid fa-wifi"></i> <strong>Wi-Fiに<ruby>接続<rt>せつぞく</rt></ruby>する</strong> <span class="cn-translation">連接Wi-Fi</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <!-- SVG 插圖：禁菸房與床鋪 -->
+                    <div class="image-wrapper">
+                        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Bed -->
+                            <rect x="150" y="300" width="500" height="200" rx="20" fill="#cbd5e1" stroke="#334155" stroke-width="8"/>
+                            <rect x="200" y="270" width="150" height="80" rx="40" fill="#ffffff" stroke="#334155" stroke-width="6"/> <!-- Pillow -->
+                            <rect x="400" y="270" width="150" height="80" rx="40" fill="#ffffff" stroke="#334155" stroke-width="6"/> <!-- Pillow -->
+                            <path d="M 150 400 L 650 400 L 650 500 L 150 500 Z" fill="#11caa0" opacity="0.8"/> <!-- Blanket -->
+                            <!-- No Smoking Sign on Wall -->
+                            <circle cx="400" cy="150" r="60" fill="#ffffff" stroke="#ef4444" stroke-width="12"/>
+                            <rect x="370" y="140" width="60" height="20" fill="#1e293b"/>
+                            <path d="M 430 140 Q 450 120 440 100" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+                            <line x1="360" y1="110" x2="440" y2="190" stroke="#ef4444" stroke-width="12"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div style="background-color: #005088; padding: 15px 30px; border-radius: 12px; width: 100%; margin-top: 10px;">
+                <h3 style="color: #11caa0; margin-bottom: 5px; font-size: 26px;"><ruby>例文<rt>れいぶん</rt></ruby> (例句)</h3>
+                <p class="vocab-example" style="color: #f3f0df; margin-bottom: 0;">部屋で<strong>Wi-Fiに接続(せつぞく)</strong>できます。</p>
+                <p class="cn-translation" style="color:#cbd5e1 !important; margin:0; font-size: 18px !important;">(在房間裡可以連接Wi-Fi。)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Vocab 2 Practice (QUESTION) -->
+    <div class="slide-container" id="slide6">
+        <h2 class="slide-title"><ruby>練習<rt>れんしゅう</rt></ruby>しましょう！ <span class="cn-translation">(來練習吧！)</span></h2>
+        <div class="content-area">
+            <div class="two-column tiled">
+                <div>
+                    <h3 style="text-align: center; margin-bottom: 10px;"><ruby>状況<rt>じょうきょう</rt></ruby> (情境)</h3>
+                    <p style="margin-bottom: 10px; font-size: 22px;">你在飯店房間找不到牙刷等盥洗用品。你要怎麼向櫃台詢問呢？請結合單字完成句子！</p>
+                    <div style="font-size: 80px; text-align: center; color: #11caa0; margin-top: 30px;">
+                        <i class="fa-solid fa-pump-soap"></i>
+                    </div>
+                </div>
+                <div style="background-color: #005088;">
+                    <h3 style="color: #11caa0; text-align: center; border-bottom: 2px solid #f3f0df;"><ruby>話<rt>はな</rt></ruby>してみよう (試著說)</h3>
+                    <ol style="line-height: 2.2; font-size: 24px; padding-left: 20px; margin-top: 25px; margin-bottom: 0;">
+                        <li style="color: #f3f0df;">すみません、<br>＿＿＿＿＿＿ はどこにありますか。<br><span class="cn-translation" style="color: #cbd5e1 !important; font-size: 18px !important;">(不好意思，請問備品在哪裡呢？)</span></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Vocab 2 Practice (ANSWER) -->
+    <div class="slide-container" id="slide6-ans">
+        <h2 class="slide-title"><ruby>練習<rt>れんしゅう</rt></ruby>しましょう！ <span class="answer-badge">解答例</span></h2>
+        <div class="content-area">
+            <div class="two-column tiled">
+                <div>
+                    <h3 style="text-align: center; margin-bottom: 10px;"><ruby>状況<rt>じょうきょう</rt></ruby> (情境)</h3>
+                    <p style="margin-bottom: 10px; font-size: 22px;">你在飯店房間找不到牙刷等盥洗用品。你要怎麼向櫃台詢問呢？請結合單字完成句子！</p>
+                    <div style="font-size: 80px; text-align: center; color: #11caa0; margin-top: 30px;">
+                        <i class="fa-solid fa-pump-soap"></i>
+                    </div>
+                </div>
+                <div style="background-color: #005088;">
+                    <h3 style="color: #11caa0; text-align: center; border-bottom: 2px solid #f3f0df;"><ruby>話<rt>はな</rt></ruby>してみよう (試著說)</h3>
+                    <ol style="line-height: 2.2; font-size: 24px; padding-left: 20px; margin-top: 25px; margin-bottom: 0;">
+                        <li style="color: #f3f0df;">すみません、<br><span class="answer-text">アメニティ</span> はどこにありますか。<br><span class="cn-translation" style="color: #cbd5e1 !important; font-size: 18px !important;">(不好意思，請問備品在哪裡呢？)</span></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Grammar 1 -->
+    <div class="slide-container" id="slide7">
+        <div class="section-title-layout">
+            <hr>
+            <h2><ruby>文法<rt>ぶんぽう</rt></ruby> 1</h2>
+            <h1 style="font-size: 60px; margin: 20px 0;">〜ばいいですか<br><span style="font-size: 45px;">〜たらいいですか</span></h1>
+            <p class="subtitle cn-translation" style="font-size: 28px;">( 我該怎麼做比較好呢？ / 徵求指示 )</p>
+            <div style="background-color: #f0f4f8; border: 2px solid #005088; padding: 25px 40px; border-radius: 12px; margin-top: 30px; text-align: left;">
+                <p style="font-size: 24px; font-weight: 700; margin-bottom: 10px; color: #005088;">相手（あいて）に指示（しじ）やアドバイスを求（もと）める時に使います。</p>
+                <p style="margin-bottom: 0; font-size: 24px; line-height:1.6; background-color: #fff; padding: 15px; border-radius: 8px; border: 1px dashed #11caa0; text-align: center;">
+                動詞（どうし）ば形 / たら形 ＋ <strong>いいですか</strong><br>
+                </p>
+                <p class="cn-translation" style="font-size: 18px !important; margin-top: 15px !important;">(當遇到不知道該怎麼辦的狀況，例如不知道鑰匙放哪、不知道早餐去哪吃，詢問飯店人員指示時非常實用的N3句型！)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Grammar 1 Practice (QUESTION) -->
+    <div class="slide-container" id="slide8">
+        <h2 class="slide-title">アドバイスを求めましょう！ <span class="cn-translation">(徵求指示吧！)</span></h2>
+        <div class="content-area">
+            <h3 style="color: #11caa0; margin-bottom: 25px;">「〜ばいいですか」に変えてください。</h3>
+            
+            <div style="width: 90%; border-left: 8px solid #11caa0; padding-left: 30px; background-color: #f0f4f8; padding-top: 25px; padding-bottom: 25px; border-radius: 0 12px 12px 0;">
+                <p style="font-size: 26px; line-height: 2.0; margin: 0;">
+                    1. <ruby>鍵<rt>かぎ</rt></ruby>はどこに<ruby>返<rt>かえ</rt></ruby>しますか。<span class="cn-translation" style="font-size: 18px !important;">(鑰匙要還到哪裡？)</span><br>
+                    ➔ チェックアウトの時、<ruby>鍵<rt>かぎ</rt></ruby>はどこに ＿＿＿＿＿＿＿＿＿＿ 。<br><br>
+                    
+                    2. <ruby>荷物<rt>にもつ</rt></ruby>はどうしますか。<span class="cn-translation" style="font-size: 18px !important;">(行李該怎麼辦？)</span><br>
+                    ➔ すみません、この<ruby>荷物<rt>にもつ</rt></ruby>はどう ＿＿＿＿＿＿＿＿＿＿ 。<br>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Grammar 1 Practice (ANSWER) -->
+    <div class="slide-container" id="slide8-ans">
+        <h2 class="slide-title">アドバイスを求めましょう！ <span class="answer-badge">解答</span></h2>
+        <div class="content-area">
+            <h3 style="color: #11caa0; margin-bottom: 25px;">「〜ばいいですか」に変えてください。</h3>
+            
+            <div style="width: 90%; border-left: 8px solid #11caa0; padding-left: 30px; background-color: #f0f4f8; padding-top: 25px; padding-bottom: 25px; border-radius: 0 12px 12px 0;">
+                <p style="font-size: 26px; line-height: 2.0; margin: 0;">
+                    1. <ruby>鍵<rt>かぎ</rt></ruby>はどこに<ruby>返<rt>かえ</rt></ruby>しますか。<span class="cn-translation" style="font-size: 18px !important;">(鑰匙要還到哪裡？)</span><br>
+                    ➔ チェックアウトの時、<ruby>鍵<rt>かぎ</rt></ruby>はどこに <span class="answer-text"><ruby>返<rt>かえ</rt></ruby>せばいいですか</span> 。<br><br>
+                    
+                    2. <ruby>荷物<rt>にもつ</rt></ruby>はどうしますか。<span class="cn-translation" style="font-size: 18px !important;">(行李該怎麼辦？)</span><br>
+                    ➔ すみません、この<ruby>荷物<rt>にもつ</rt></ruby>はどう <span class="answer-text">すればいいですか</span> 。<br>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Grammar 2 -->
+    <div class="slide-container bleed-image-layout" id="slide9">
+        <div class="content-container">
+            <h2 class="slide-title"><ruby>文法<rt>ぶんぽう</rt></ruby> 2</h2>
+            <h1 style="font-size: 40px; margin-bottom: 5px; line-height: 1.4;">〜ことになっている</h1>
+            <p class="cn-translation" style="font-size: 22px !important; margin-bottom: 20px;">( 規定是... / 安排是... )</p>
+            
+            <div style="border-left: 5px solid #e63946; padding-left: 20px; margin-bottom: 20px; background-color: #fff0f0; padding-top: 15px; padding-bottom: 15px;">
+                <p style="margin-top: 0; color: #e63946;"><strong>規則（きそく）や予定（よてい）を表（あらわ）します。</strong></p>
+                <p style="margin-bottom: 0; font-size: 18px;"><span class="cn-translation">(用於表示已經定好的規則或安排。在飯店聽懂這個句型，就能了解飯店的各項規定。)</span></p>
+            </div>
+
+            <div style="background-color: #005088; padding: 15px; border-radius: 8px;">
+                <p style="margin:5px 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 20px; color: #f3f0df;">
+                    動詞 辞書形 / ない形 ＋ <strong>ことになっている</strong> <br>
+                    名詞 という ＋ <strong>ことになっている</strong>
+                </p>
+            </div>
+            <p style="margin-top: 15px; font-size: 20px;"><strong><ruby>例<rt>れい</rt></ruby>：</strong>全室禁煙という<span class="highlight-text">ことになっております</span>。</p>
+        </div>
+        <div class="image-container">
+            <!-- SVG 插圖：規則標誌 -->
+            <svg class="bleed-image-side" viewBox="0 0 800 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="background-color: #f0f4f8;">
+                <circle cx="400" cy="250" r="120" fill="#ffffff" stroke="#ef4444" stroke-width="15"/>
+                <rect x="360" y="190" width="80" height="120" rx="10" fill="#1e293b"/>
+                <circle cx="400" cy="295" r="8" fill="#ffffff"/>
+                <line x1="300" y1="150" x2="500" y2="350" stroke="#ef4444" stroke-width="15"/>
+                <!-- Document / Rules -->
+                <rect x="320" y="450" width="160" height="200" fill="#ffffff" stroke="#cbd5e1" stroke-width="8"/>
+                <line x1="350" y1="500" x2="450" y2="500" stroke="#94a3b8" stroke-width="6"/>
+                <line x1="350" y1="530" x2="450" y2="530" stroke="#94a3b8" stroke-width="6"/>
+                <line x1="350" y1="560" x2="450" y2="560" stroke="#94a3b8" stroke-width="6"/>
+                <circle cx="400" cy="400" r="25" fill="#11caa0"/>
+                <path d="M 390 400 L 398 408 L 412 392" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Slide 13: Grammar 2 Practice (QUESTION) -->
+    <div class="slide-container" id="slide10">
+        <h2 class="slide-title">ルールを確認！ <span class="cn-translation">(確認規則吧！)</span></h2>
+        <div class="content-area">
+            <p style="text-align: center; font-size: 24px; margin-bottom: 25px;">請將以下規定改為「〜ことになっています」的句型。</p>
+            <div class="bullet-list" style="max-width: 1000px; background-color: #f0f4f8; padding: 25px 40px; border-radius: 12px; border: 1px solid #cbd5e1;">
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-clock" style="color: #005088;"></i> 
+                        <strong style="font-size: 24px;">チェックアウトは10時です。</strong> <span class="cn-translation">(退房時間是10點)</span>
+                        <div style="margin-top: 15px; font-size: 22px;">
+                            <span style="color:#005088; font-weight:bold;">➔ チェックアウトは10時という</span> <u style="text-underline-offset: 8px; color:#11caa0;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。
+                        </div>
+                    </li>
+                    <li style="margin-top: 30px;">
+                        <i class="fa-solid fa-utensils" style="color: #005088;"></i> 
+                        <strong style="font-size: 24px;">朝食は1階のレストランです。</strong> <span class="cn-translation">(早餐在1樓餐廳)</span>
+                        <div style="margin-top: 15px; font-size: 22px;">
+                            <span style="color:#005088; font-weight:bold;">➔ 朝食は1階のレストランという</span> <u style="text-underline-offset: 8px; color:#11caa0;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>。
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14: Grammar 2 Practice (ANSWER) -->
+    <div class="slide-container" id="slide10-ans">
+        <h2 class="slide-title">ルールを確認！ <span class="answer-badge">解答</span></h2>
+        <div class="content-area">
+            <p style="text-align: center; font-size: 24px; margin-bottom: 25px;">請將以下規定改為「〜ことになっています」的句型。</p>
+            <div class="bullet-list" style="max-width: 1000px; background-color: #f0f4f8; padding: 25px 40px; border-radius: 12px; border: 1px solid #cbd5e1;">
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-clock" style="color: #005088;"></i> 
+                        <strong style="font-size: 24px;">チェックアウトは10時です。</strong> <span class="cn-translation">(退房時間是10點)</span>
+                        <div style="margin-top: 15px; font-size: 22px;">
+                            <span style="color:#005088; font-weight:bold;">➔ チェックアウトは10時という</span> <span class="answer-text">ことになっています</span>。
+                        </div>
+                    </li>
+                    <li style="margin-top: 30px;">
+                        <i class="fa-solid fa-utensils" style="color: #005088;"></i> 
+                        <strong style="font-size: 24px;">朝食は1階のレストランです。</strong> <span class="cn-translation">(早餐在1樓餐廳)</span>
+                        <div style="margin-top: 15px; font-size: 22px;">
+                            <span style="color:#005088; font-weight:bold;">➔ 朝食は1階のレストランという</span> <span class="answer-text">ことになっています</span>。
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 15: Dialog 1 -->
+    <div class="slide-container" id="slide13">
+        <h2 class="slide-title"><ruby>会話<rt>かいわ</rt></ruby> 1：指示を求める <span class="cn-translation">(徵求指示)</span></h2>
+        <div class="content-area">
+            <div class="two-column rounded-image-layout" style="align-items: center; grid-template-columns: 1fr 2.5fr; gap: 40px;">
+                <div>
+                    <!-- SVG 插圖：飯店人員 -->
+                    <div class="image-wrapper" style="height: 220px; width: 220px; border-color:#11caa0; border-width:4px;">
+                        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 50 220 Q 110 120 170 220 Z" fill="#005088"/> 
+                            <path d="M 80 220 L 110 160 L 140 220 Z" fill="#ffffff"/> 
+                            <circle cx="110" cy="100" r="35" fill="#fcd34d"/> 
+                            <path d="M 75 100 Q 110 50 145 100 Q 110 70 75 100" fill="#1e293b"/>
+                            <circle cx="110" cy="65" r="25" fill="#1e293b"/>
+                            <path d="M 95 110 Q 110 120 125 110" fill="none" stroke="#1e293b" stroke-width="3"/>
+                        </svg>
+                    </div>
+                </div>
+                <div style="font-size: 24px; line-height: 1.8;">
+                    <div class="dialog-line" style="margin-bottom: 12px;">
+                        <span class="dialog-speaker">林：</span>
+                        すみません、チェックアウトの<ruby>時<rt>とき</rt></ruby>、<ruby>鍵<rt>かぎ</rt></ruby>はどう<span class="highlight-text">すればいいですか</span>。
+                        <div class="cn-translation" style="font-size: 16px !important;">(請問退房時，鑰匙該怎麼辦呢？)</div>
+                    </div>
+                    <div class="dialog-line" style="margin-bottom: 12px;">
+                        <span class="dialog-speaker">フロント：</span>
+                        フロントにお<ruby>返<rt>かえ</rt></ruby>しください。
+                        <div class="cn-translation" style="font-size: 16px !important;">(請歸還給櫃檯。)</div>
+                    </div>
+                    <div class="dialog-line" style="margin-bottom: 12px;">
+                        <span class="dialog-speaker">林：</span>
+                        わかりました。あと、<ruby>荷物<rt>にもつ</rt></ruby>はここで<ruby>預<rt>あず</rt></ruby>かってもらえますか。
+                        <div class="cn-translation" style="font-size: 16px !important;">(了解。另外，行李可以寄放在這裡嗎？)</div>
+                    </div>
+                    <div class="dialog-line" style="margin-bottom: 0;">
+                        <span class="dialog-speaker">フロント：</span>
+                        はい、もちろんです。
+                        <div class="cn-translation" style="font-size: 16px !important;">(好的，當然沒問題。)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 16: Dialog 1 Roleplay -->
+    <div class="slide-container" id="slide14">
+        <h2 class="slide-title">ロールプレイ <span class="cn-translation">(角色扮演)</span></h2>
+        <div class="content-area">
+            <p style="font-size: 26px; color:#11caa0; text-align: center; margin-bottom: 25px;"><i class="fa-solid fa-masks-theater"></i> 輪到你當客人了！請試著看著填空說出来！</p>
+            
+            <div style="background-color: #f0f4f8; border: 2px dashed #005088; padding: 35px 50px; border-radius: 12px; width: 100%; font-size: 28px; line-height: 1.8;">
+                <div class="dialog-line" style="margin-bottom: 20px;">
+                    <span class="dialog-speaker" style="color:#005088;">林：</span>
+                    すみません、チェックアウトの<ruby>時<rt>とき</rt></ruby>、<ruby>鍵<rt>かぎ</rt></ruby>は <strong>[ ＿＿＿＿＿＿＿＿＿＿ ]</strong> か。
+                </div>
+                <div class="dialog-line" style="margin-bottom: 20px;">
+                    <span class="dialog-speaker" style="color:#005088;">フロント：</span>
+                    フロントにお<ruby>返<rt>かえ</rt></ruby>しください。
+                </div>
+                <div class="dialog-line" style="margin-bottom: 20px;">
+                    <span class="dialog-speaker" style="color:#005088;">林：</span>
+                    わかりました。あと、<ruby>荷物<rt>にもつ</rt></ruby>はここで <strong>[ ＿＿＿＿＿＿＿＿＿＿ ]</strong> か。
+                </div>
+                <div class="dialog-line" style="margin-bottom: 0;">
+                    <span class="dialog-speaker" style="color:#005088;">フロント：</span>
+                    はい、もちろんです。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 17: Dialog 1 Roleplay (ANSWER) -->
+    <div class="slide-container" id="slide14-ans">
+        <h2 class="slide-title">ロールプレイ <span class="answer-badge">解答</span></h2>
+        <div class="content-area">
+            <div style="background-color: #fff0f0; border: 2px dashed #e63946; padding: 35px 50px; border-radius: 12px; width: 100%; font-size: 28px; line-height: 1.8;">
+                <div class="dialog-line" style="margin-bottom: 20px;">
+                    <span class="dialog-speaker" style="color:#005088;">林：</span>
+                    すみません、チェックアウトの<ruby>時<rt>とき</rt></ruby>、<ruby>鍵<rt>かぎ</rt></ruby>は <span class="answer-text">どうすればいいですか</span> 。
+                </div>
+                <div class="dialog-line" style="margin-bottom: 20px;">
+                    <span class="dialog-speaker" style="color:#005088;">フロント：</span>
+                    フロントにお<ruby>返<rt>かえ</rt></ruby>しください。
+                </div>
+                <div class="dialog-line" style="margin-bottom: 20px;">
+                    <span class="dialog-speaker" style="color:#005088;">林：</span>
+                    わかりました。あと、<ruby>荷物<rt>にもつ</rt></ruby>はここで <span class="answer-text"><ruby>預<rt>あず</rt></ruby>かってもらえますか</span>。
+                </div>
+                <div class="dialog-line" style="margin-bottom: 0;">
+                    <span class="dialog-speaker" style="color:#005088;">フロント：</span>
+                    はい、もちろんです。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 18: Dialog 2 -->
+    <div class="slide-container" id="slide15">
+        <h2 class="slide-title"><ruby>会話<rt>かいわ</rt></ruby> 2：ホテルの決まり <span class="cn-translation">(飯店的規定)</span></h2>
+        <div class="content-area">
+            <div class="two-column rounded-image-layout" style="align-items: center; grid-template-columns: 2.5fr 1fr; gap: 40px;">
+                <div style="font-size: 22px; line-height: 1.6;">
+                    <div class="dialog-line" style="margin-bottom: 12px;">
+                        <span class="dialog-speaker">林：</span>
+                        <ruby>大浴場<rt>だいよくじょう</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>までですか。
+                        <div class="cn-translation" style="font-size: 16px !important;">(大浴場開放到幾點？)</div>
+                    </div>
+                    <div class="dialog-line" style="margin-bottom: 12px;">
+                        <span class="dialog-speaker">フロント：</span>
+                        <ruby>夜<rt>よる</rt></ruby>12<ruby>時<rt>じ</rt></ruby>までという<span class="highlight-text">ことになっております</span>。
+                        <div class="cn-translation" style="font-size: 16px !important;">(規定是開放到晚上12點。)</div>
+                    </div>
+                    <div class="dialog-line" style="margin-bottom: 12px;">
+                        <span class="dialog-speaker">林：</span>
+                        <ruby>部屋<rt>へや</rt></ruby>のタオルを<ruby>持<rt>も</rt></ruby>っていってもいいですか。
+                        <div class="cn-translation" style="font-size: 16px !important;">(可以帶房間的毛巾過去嗎？)</div>
+                    </div>
+                    <div class="dialog-line" style="margin-bottom: 0;">
+                        <span class="dialog-speaker">フロント：</span>
+                        はい。タオルは<ruby>部屋<rt>へや</rt></ruby>からお<ruby>持<rt>も</rt></ruby>ちいただく<span class="highlight-text">ことになっております</span>。
+                        <div class="cn-translation" style="font-size: 16px !important;">(是的，規定是請從房間帶過去。)</div>
+                    </div>
+                </div>
+                <div>
+                    <!-- SVG 插圖：大浴場 -->
+                    <div class="image-wrapper" style="height: 220px; width: 220px; border-color:#11caa0; border-width:4px;">
+                        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="0" width="220" height="220" fill="#f0f4f8"/>
+                            <circle cx="110" cy="140" r="60" fill="#60a5fa" opacity="0.3"/>
+                            <path d="M 50 160 Q 110 200 170 160 Q 110 120 50 160" fill="#3b82f6"/>
+                            <path d="M 80 120 Q 80 80 70 50" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M 110 130 Q 110 70 110 40" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M 140 120 Q 140 80 150 50" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 19: Dialog 2 Roleplay -->
+    <div class="slide-container" id="slide16">
+        <h2 class="slide-title">ロールプレイ <span class="cn-translation">(角色扮演)</span></h2>
+        <div class="content-area">
+            <p style="font-size: 26px; color:#11caa0; text-align: center; margin-bottom: 25px;"><i class="fa-solid fa-hot-tub-person"></i> 換你來聽懂櫃檯人員的說明了！</p>
+            
+            <div style="background-color: #f0f4f8; border: 2px dashed #005088; padding: 35px 50px; border-radius: 12px; width: 100%; font-size: 26px; line-height: 1.8;">
+                <div class="dialog-line" style="margin-bottom: 20px;">
+                    <span class="dialog-speaker" style="color:#005088;">林：</span>
+                    <ruby>大浴場<rt>だいよくじょう</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>までですか。
+                </div>
+                <div class="dialog-line" style="margin-bottom: 20px;">
+                    <span class="dialog-speaker" style="color:#005088;">フロント：</span>
+                    <ruby>夜<rt>よる</rt></ruby>12<ruby>時<rt>じ</rt></ruby>までという <strong>[ ＿＿＿＿＿＿＿＿＿＿＿＿ ]</strong> 。
+                </div>
+                <div class="dialog-line" style="margin-bottom: 20px;">
+                    <span class="dialog-speaker" style="color:#005088;">林：</span>
+                    <ruby>部屋<rt>へや</rt></ruby>のタオルを<ruby>持<rt>も</rt></ruby>っていってもいいですか。
+                </div>
+                <div class="dialog-line" style="margin-bottom: 0;">
+                    <span class="dialog-speaker" style="color:#005088;">フロント：</span>
+                    はい。タオルは<ruby>部屋<rt>へや</rt></ruby>からお<ruby>持<rt>も</rt></ruby>ちいただく <strong>[ ＿＿＿＿＿＿＿＿＿＿＿＿ ]</strong> 。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 20: Dialog 2 Roleplay (ANSWER) -->
+    <div class="slide-container" id="slide16-ans">
+        <h2 class="slide-title">ロールプレイ <span class="answer-badge">解答例</span></h2>
+        <div class="content-area">
+            <div style="background-color: #fff0f0; border: 2px dashed #e63946; padding: 35px 50px; border-radius: 12px; width: 100%; font-size: 26px; line-height: 1.8;">
+                <div class="dialog-line" style="margin-bottom: 20px;">
+                    <span class="dialog-speaker" style="color:#005088;">林：</span>
+                    <ruby>大浴場<rt>だいよくじょう</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>までですか。
+                </div>
+                <div class="dialog-line" style="margin-bottom: 20px;">
+                    <span class="dialog-speaker" style="color:#005088;">フロント：</span>
+                    <ruby>夜<rt>よる</rt></ruby>12<ruby>時<rt>じ</rt></ruby>までという <span class="answer-text">ことになっております</span> 。
+                </div>
+                <div class="dialog-line" style="margin-bottom: 20px;">
+                    <span class="dialog-speaker" style="color:#005088;">林：</span>
+                    <ruby>部屋<rt>へや</rt></ruby>のタオルを<ruby>持<rt>も</rt></ruby>っていってもいいですか。
+                </div>
+                <div class="dialog-line" style="margin-bottom: 0;">
+                    <span class="dialog-speaker" style="color:#005088;">フロント：</span>
+                    はい。タオルは<ruby>部屋<rt>へや</rt></ruby>からお<ruby>持<rt>も</rt></ruby>ちいただく <span class="answer-text">ことになっております</span> 。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 21: Task 1 (QUESTION) -->
+    <div class="slide-container" id="slide17">
+        <h2 class="slide-title"><ruby>総合<rt>そうごう</rt></ruby>タスク 1：指示を求める <span class="cn-translation">(綜合任務 1：徵求指示)</span></h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <h3 style="color: #005088; border-bottom: 2px solid #11caa0; display: inline-block; margin-bottom: 10px;">シチュエーション <span class="cn-translation" style="font-size:18px;">(狀況)</span></h3>
+                    <p>退房後你想去機場，但不知道要去哪裡搭機場巴士。你向櫃台人員求救。</p>
+                    
+                    <h3 style="color: #11caa0; margin-top: 20px; margin-bottom: 10px;">ミッション <span class="cn-translation" style="font-size:18px;">(任務)</span></h3>
+                    <ol style="padding-left: 20px; font-weight: 700; font-size: 22px; margin-bottom: 0;">
+                        <li>詢問：「在哪裡搭巴士比較好呢？」<br><span style="font-size:16px; font-weight:400; color:#64748b;">(使用：バス、どこ、乗る、〜ばいいですか)</span></li>
+                    </ol>
+                </div>
+                <div>
+                    <!-- SVG 插圖：公車站 -->
+                    <div class="image-wrapper">
+                        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="450" width="800" height="150" fill="#cbd5e1"/>
+                            <rect x="300" y="200" width="200" height="150" rx="10" fill="#fbbf24" stroke="#1e293b" stroke-width="8"/>
+                            <rect x="320" y="220" width="160" height="60" fill="#bfdbfe" stroke="#1e293b" stroke-width="4"/>
+                            <circle cx="340" cy="350" r="25" fill="#1e293b"/>
+                            <circle cx="460" cy="350" r="25" fill="#1e293b"/>
+                            <rect x="150" y="100" width="80" height="350" fill="#94a3b8" stroke="#1e293b" stroke-width="6"/> 
+                            <circle cx="190" cy="120" r="40" fill="#ef4444" stroke="#1e293b" stroke-width="6"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 22: Task 1 (ANSWER) -->
+    <div class="slide-container" id="slide17-ans">
+        <h2 class="slide-title"><ruby>総合<rt>そうごう</rt></ruby>タスク 1：指示を求める <span class="answer-badge">解答例</span></h2>
+        <div class="content-area">
+            <h3 style="color: #005088; text-align: center; margin-bottom: 20px;">このように言ってみましょう！ <span class="cn-translation" style="font-size:18px;">(試著這樣說說看！)</span></h3>
+            <div style="background-color: #fff0f0; border: 2px solid #e63946; border-radius: 12px; padding: 40px; width: 80%;">
+                <p style="font-size: 32px; line-height: 1.8; margin: 0; text-align: center;">
+                    「すみません、バスはどこで<br><span class="answer-text"><ruby>乗<rt>の</rt></ruby>ればいいですか</span>。」
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 23: Task 2 (QUESTION) -->
+    <div class="slide-container" id="slide18">
+        <h2 class="slide-title"><ruby>総合<rt>そうごう</rt></ruby>タスク 2：ルール確認 <span class="cn-translation">(綜合任務 2：聽懂規定)</span></h2>
+        <div class="content-area">
+            <div class="two-column rounded-image-layout" style="align-items: center;">
+                <div>
+                    <!-- SVG 插圖：熱水與泡麵 -->
+                    <div class="image-wrapper" style="border-color: #005088;">
+                        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="300" y="300" width="200" height="150" fill="#fcd34d" stroke="#1e293b" stroke-width="8" rx="20"/>
+                            <path d="M 300 350 Q 400 380 500 350" fill="none" stroke="#1e293b" stroke-width="6"/>
+                            <path d="M 360 250 Q 380 200 350 150" fill="none" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M 440 250 Q 420 200 450 150" fill="none" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+                            <rect x="150" y="250" width="100" height="120" fill="#cbd5e1" stroke="#1e293b" stroke-width="6" rx="10"/>
+                            <path d="M 250 280 L 290 320" fill="none" stroke="#1e293b" stroke-width="6"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: #11caa0; margin-bottom: 5px;">シチュエーション <span class="cn-translation" style="font-size:18px;">(狀況)</span></h3>
+                    <p>你想在房間吃泡麵，打電話問櫃台熱水在哪裡。</p>
+                    
+                    <h3 style="color: #005088; margin-top: 20px; margin-bottom: 10px;">ミッション <span class="cn-translation" style="font-size:18px;">(任務)</span></h3>
+                    <p style="font-size: 22px;">飯店人員回答：<br>「各階（かくかい）の<strong style="color:#e63946;">給湯室（きゅうとうしつ）</strong>を使（つか）う<strong style="color:#11caa0;">ことになっております</strong>。」<br>請問是什麼意思？</p>
+                    <ol style="padding-left: 20px; font-weight: 700; font-size: 20px; color: #334155; margin-bottom: 0;">
+                        <li>A. 規定不能使用熱水</li>
+                        <li>B. 規定要使用各樓層的茶水間</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 24: Task 2 (ANSWER) -->
+    <div class="slide-container" id="slide18-ans">
+        <h2 class="slide-title"><ruby>総合<rt>そうごう</rt></ruby>タスク 2：ルール確認 <span class="answer-badge">解答</span></h2>
+        <div class="content-area">
+            <h3 style="color: #005088; text-align: center; margin-bottom: 20px;">正解はこちら！ <span class="cn-translation" style="font-size:18px;">(正確答案是！)</span></h3>
+            <div style="background-color: #fff0f0; border: 2px solid #e63946; border-radius: 12px; padding: 30px; width: 90%; text-align: center;">
+                <p style="font-size: 40px; font-weight: 700; color: #e63946; margin: 0;">
+                    正解は B です！
+                </p>
+                <p style="font-size: 22px; color: #334155; margin-top: 15px; margin-bottom: 0;">
+                    各階の給湯室を使うことになっております。<br>
+                    <span class="cn-translation">(規定必須使用各樓層的茶水間。)</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 25: Summary -->
+    <div class="slide-container" id="slide19">
+        <h2 class="slide-title">まとめ <span class="cn-translation">(今日總結)</span></h2>
+        <div class="content-area">
+            <p style="font-size: 26px; text-align: center; margin-bottom: 25px; font-weight: 700; color: #005088;">今日学んだ大切なポイント <span class="cn-translation" style="font-size:20px;">(今天學到的重要重點)</span></p>
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon" style="color:#f3f0df;"><i class="fa-regular fa-compass"></i></div>
+                    <h3 style="color:#11caa0;">指示を求める</h3>
+                    <p>「〜<strong style="color:#11caa0;">ばいいですか</strong>」</p>
+                    <p class="cn-translation" style="font-size:14px !important;">(不知該怎麼辦時徵求建議)</p>
+                </div>
+                <div class="tile">
+                    <div class="icon" style="color:#f3f0df;"><i class="fa-solid fa-list-check"></i></div>
+                    <h3 style="color:#11caa0;">ルール・決まり</h3>
+                    <p>「〜<strong style="color:#11caa0;">ことになっている</strong>」</p>
+                    <p class="cn-translation" style="font-size:14px !important;">(理解飯店的各種規定與安排)</p>
+                </div>
+                <div class="tile">
+                    <div class="icon" style="color:#f3f0df;"><i class="fa-solid fa-hotel"></i></div>
+                    <h3 style="color:#11caa0;">ホテルの単語</h3>
+                    <p>「<strong style="color:#11caa0;">アメニティ</strong>」「<strong style="color:#11caa0;">空室</strong>」</p>
+                    <p class="cn-translation" style="font-size:14px !important;">(更進階的飯店實用字彙)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 26: Homework -->
+    <div class="slide-container" id="slide20">
+        <div class="qa-layout">
+            <h2><i class="fa-solid fa-house-laptop"></i> 宿題＆アクション</h2>
+            <p class="cn-translation" style="margin-bottom: 20px; color:#64748b;">( 作業與行動：下次上課前的任務 )</p>
+            
+            <div style="background-color: #f0f4f8; padding: 25px 40px; border-radius: 12px; max-width: 900px; margin: 0 auto; text-align: left; border: 2px solid #005088;">
+                <p style="font-weight: 700; color: #11caa0; font-size: 28px; text-align: center; margin-bottom: 5px;">ホテルに確認しよう！</p>
+                <p style="text-align: center; margin-bottom: 20px; color: #005088;">(你要向日本的飯店確認事情，請錄音！)</p>
+                
+                <ul style="font-size: 22px; line-height: 1.8; list-style-type: none; padding-left: 30px; margin-bottom: 0;">
+                    <li style="color: #334155;"><i class="fa-solid fa-check" style="color:#11caa0; margin-right: 15px;"></i> 詢問：「退房時，鑰匙該怎麼辦好呢？」<br><span style="font-size:18px; color:#64748b; margin-left: 45px;">(使用：鍵、どうする、〜ばいいですか)</span></li>
+                    <li style="color: #334155;"><i class="fa-solid fa-check" style="color:#11caa0; margin-right: 15px;"></i> 確認：「退房時間是10點對吧？」<br><span style="font-size:18px; color:#64748b; margin-left: 45px;">(使用：チェックアウト、10時、〜ことになっている)</span></li>
+                    <li style="color: #334155;"><i class="fa-solid fa-microphone-lines" style="color:#11caa0; margin-right: 15px;"></i> 錄製這段「確認語音」傳給老師。</li>
+                </ul>
+            </div>
+            
+            <div class="contact-info" style="font-size: 28px; font-weight: 700; margin-top: 25px;">
+                お疲れ様でした！ <span class="cn-translation" style="font-size:22px !important;">(辛苦了！)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 27: Vocabulary Summary -->
+    <div class="slide-container" id="slide21">
+        <h2 class="slide-title">単語まとめ <span class="cn-translation">(單字總複習)</span></h2>
+        <div class="content-area">
+            <div class="two-column" style="align-items: stretch; gap: 40px;">
+                <div style="background-color: #f0f4f8; border: 2px solid #005088; border-radius: 12px; padding: 40px; width: 100%;">
+                    <h3 style="color: #11caa0; text-align: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 15px; margin-top: 0;"><i class="fa-solid fa-bell-concierge"></i> ホテル・手続（てつづ）き</h3>
+                    <ul style="font-size: 26px; line-height: 2.2; margin-top: 20px; list-style: none; padding-left: 0;">
+                        <li style="color: #334155; padding-left: 40px; position: relative;"><i class="fa-solid fa-check" style="color: #11caa0; position: absolute; left: 0; top: 8px;"></i>フロント</li>
+                        <li style="color: #334155; padding-left: 40px; position: relative;"><i class="fa-solid fa-check" style="color: #11caa0; position: absolute; left: 0; top: 8px;"></i><ruby>手続<rt>てつづ</rt></ruby>きを済（す）ませる</li>
+                        <li style="color: #334155; padding-left: 40px; position: relative;"><i class="fa-solid fa-check" style="color: #11caa0; position: absolute; left: 0; top: 8px;"></i><ruby>貴重品<rt>きちょうひん</rt></ruby></li>
+                        <li style="color: #334155; padding-left: 40px; position: relative;"><i class="fa-solid fa-check" style="color: #11caa0; position: absolute; left: 0; top: 8px;"></i><ruby>空室<rt>くうしつ</rt></ruby></li>
+                        <li style="color: #334155; padding-left: 40px; position: relative;"><i class="fa-solid fa-check" style="color: #11caa0; position: absolute; left: 0; top: 8px;"></i><ruby>満室<rt>まんしつ</rt></ruby></li>
+                    </ul>
+                </div>
+                <div style="background-color: #f0f4f8; border: 2px solid #005088; border-radius: 12px; padding: 40px; width: 100%;">
+                    <h3 style="color: #11caa0; text-align: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 15px; margin-top: 0;"><i class="fa-solid fa-bed"></i> 部屋（へや）・設備（せつび）</h3>
+                    <ul style="font-size: 26px; line-height: 2.2; margin-top: 20px; list-style: none; padding-left: 0;">
+                        <li style="color: #334155; padding-left: 40px; position: relative;"><i class="fa-solid fa-check" style="color: #11caa0; position: absolute; left: 0; top: 8px;"></i><ruby>禁煙<rt>きんえん</rt></ruby>ルーム</li>
+                        <li style="color: #334155; padding-left: 40px; position: relative;"><i class="fa-solid fa-check" style="color: #11caa0; position: absolute; left: 0; top: 8px;"></i><ruby>大浴場<rt>だいよくじょう</rt></ruby></li>
+                        <li style="color: #334155; padding-left: 40px; position: relative;"><i class="fa-solid fa-check" style="color: #11caa0; position: absolute; left: 0; top: 8px;"></i>アメニティ</li>
+                        <li style="color: #334155; padding-left: 40px; position: relative;"><i class="fa-solid fa-check" style="color: #11caa0; position: absolute; left: 0; top: 8px;"></i>Wi-Fiに<ruby>接続<rt>せつぞく</rt></ruby>する</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 28: Grammar Summary -->
+    <div class="slide-container" id="slide22">
+        <h2 class="slide-title">文法・フレーズまとめ <span class="cn-translation">(文法與句型總複習)</span></h2>
+        <div class="content-area" style="width: 100%; gap: 30px; justify-content: center;">
+            <div style="background-color: #f0f4f8; border-left: 10px solid #11caa0; padding: 30px 50px; width: 90%; border-radius: 0 12px 12px 0;">
+                <h3 style="color: #005088; margin-bottom: 15px; font-size: 34px;"><i class="fa-solid fa-comment-dots" style="color:#11caa0; margin-right:10px;"></i> 1. 〜ばいいですか</h3>
+                <p style="font-size: 28px; margin: 0; color: #334155;"><ruby>鍵<rt>かぎ</rt></ruby>はどこに<ruby>返<rt>かえ</rt></ruby>せ<span class="highlight-text">ばいいですか</span>。</p>
+            </div>
+            
+            <div style="background-color: #f0f4f8; border-left: 10px solid #11caa0; padding: 30px 50px; width: 90%; border-radius: 0 12px 12px 0;">
+                <h3 style="color: #005088; margin-bottom: 15px; font-size: 34px;"><i class="fa-solid fa-comment-dots" style="color:#11caa0; margin-right:10px;"></i> 2. 〜ことになっている</h3>
+                <p style="font-size: 28px; margin: 0; color: #334155;">10時チェックアウトという<span class="highlight-text">ことになっております</span>。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 簡報控制面板移入 presentation-container 內部 -->
+    <div class="controls">
+        <button id="prevBtn"><i class="fa-solid fa-chevron-left"></i> 上一頁</button>
+        <div class="slide-counter"><span id="currentSlideNum">1</span> / <span id="totalSlides">28</span></div>
+        <button id="nextBtn">下一頁 <i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+</div>
+
+<script>
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.slide-container');
+    const totalSlides = slides.length;
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    document.getElementById('totalSlides').textContent = totalSlides;
+
+    function updateSlides() {
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+        });
+        
+        slides[currentSlideIndex].classList.add('active');
+        
+        document.getElementById('currentSlideNum').textContent = currentSlideIndex + 1;
+        
+        prevBtn.disabled = currentSlideIndex === 0;
+        nextBtn.disabled = currentSlideIndex === totalSlides - 1;
+    }
+
+    function nextSlide() {
+        if (currentSlideIndex < totalSlides - 1) {
+            currentSlideIndex++;
+            updateSlides();
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlideIndex > 0) {
+            currentSlideIndex--;
+            updateSlides();
+        }
+    }
+
+    // 使用 EventListener 綁定按鈕
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    // 支援鍵盤左右鍵翻頁
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') {
+            nextSlide();
+        } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+            prevSlide();
+        }
+    });
+
+    // 自動縮放以適應各種螢幕與預覽視窗大小
+    function resizePresentation() {
+        const container = document.querySelector('.presentation-container');
+        const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * 0.95;
+        container.style.transform = `scale(${scale})`;
+        container.style.transformOrigin = 'center center';
+    }
+    window.addEventListener('resize', resizePresentation);
+    resizePresentation();
+
+    updateSlides();
+</script>
+
+</body>
+</html>
